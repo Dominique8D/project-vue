@@ -1,0 +1,1 @@
+import{d as t,u as a,c as s,a as o,t as n,b as c,o as r}from"./index-LgkB6RqT.js";const u={class:"about"},d=t({__name:"AboutView",setup(_){const{t:e}=a();return(i,l)=>(r(),s("div",u,[o("h1",null,n(c(e)("about.title")),1)]))}});export{d as default};
