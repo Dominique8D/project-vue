@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import WelcomeItem from './WelcomeItem.vue'
 import DocumentationIcon from './icons/IconDocumentation.vue'
 import ToolingIcon from './icons/IconTooling.vue'
 import EcosystemIcon from './icons/IconEcosystem.vue'
 import CommunityIcon from './icons/IconCommunity.vue'
 import SupportIcon from './icons/IconSupport.vue'
+
+const { t } = useI18n()
 
 const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
 </script>
@@ -14,81 +17,125 @@ const openReadmeInEditor = () => fetch('/__open-in-editor?file=README.md')
     <template #icon>
       <DocumentationIcon />
     </template>
-    <template #heading>Documentation</template>
+    <template #heading>{{ t('welcome.documentation.heading') }}</template>
 
-    Vue’s
-    <a href="https://vuejs.org/" target="_blank" rel="noopener">official documentation</a>
-    provides you with all information you need to get started.
+    <i18n-t keypath="welcome.documentation.body" tag="span">
+      <template #officialDocs>
+        <a href="https://vuejs.org/" target="_blank" rel="noopener">{{
+          t('welcome.documentation.officialDocs')
+        }}</a>
+      </template>
+    </i18n-t>
   </WelcomeItem>
 
   <WelcomeItem>
     <template #icon>
       <ToolingIcon />
     </template>
-    <template #heading>Tooling</template>
+    <template #heading>{{ t('welcome.tooling.heading') }}</template>
 
-    This project is served and bundled with
-    <a href="https://vite.dev/guide/features.html" target="_blank" rel="noopener">Vite</a>. The
-    recommended IDE setup is
-    <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VSCode</a>
-    +
-    <a href="https://github.com/vuejs/language-tools" target="_blank" rel="noopener">Vue - Official</a>. If
-    you need to test your components and web pages, check out
-    <a href="https://vitest.dev/" target="_blank" rel="noopener">Vitest</a>
-    and
-    <a href="https://www.cypress.io/" target="_blank" rel="noopener">Cypress</a>
-    /
-    <a href="https://playwright.dev/" target="_blank" rel="noopener">Playwright</a>.
+    <i18n-t keypath="welcome.tooling.body1" tag="span">
+      <template #vite>
+        <a href="https://vite.dev/guide/features.html" target="_blank" rel="noopener">Vite</a>
+      </template>
+      <template #vscode>
+        <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">VSCode</a>
+      </template>
+      <template #vueOfficial>
+        <a href="https://github.com/vuejs/language-tools" target="_blank" rel="noopener"
+          >Vue - Official</a
+        >
+      </template>
+      <template #vitest>
+        <a href="https://vitest.dev/" target="_blank" rel="noopener">Vitest</a>
+      </template>
+      <template #cypress>
+        <a href="https://www.cypress.io/" target="_blank" rel="noopener">Cypress</a>
+      </template>
+      <template #playwright>
+        <a href="https://playwright.dev/" target="_blank" rel="noopener">Playwright</a>
+      </template>
+    </i18n-t>
 
     <br />
 
-    More instructions are available in
-    <a href="javascript:void(0)" @click="openReadmeInEditor"><code>README.md</code></a
-    >.
+    <i18n-t keypath="welcome.tooling.body2" tag="span">
+      <template #readme>
+        <a href="javascript:void(0)" @click="openReadmeInEditor"
+          ><code>{{ t('welcome.tooling.readme') }}</code></a
+        >
+      </template>
+    </i18n-t>
   </WelcomeItem>
 
   <WelcomeItem>
     <template #icon>
       <EcosystemIcon />
     </template>
-    <template #heading>Ecosystem</template>
+    <template #heading>{{ t('welcome.ecosystem.heading') }}</template>
 
-    Get official tools and libraries for your project:
-    <a href="https://pinia.vuejs.org/" target="_blank" rel="noopener">Pinia</a>,
-    <a href="https://router.vuejs.org/" target="_blank" rel="noopener">Vue Router</a>,
-    <a href="https://test-utils.vuejs.org/" target="_blank" rel="noopener">Vue Test Utils</a>, and
-    <a href="https://github.com/vuejs/devtools" target="_blank" rel="noopener">Vue Dev Tools</a>. If
-    you need more resources, we suggest paying
-    <a href="https://github.com/vuejs/awesome-vue" target="_blank" rel="noopener">Awesome Vue</a>
-    a visit.
+    <i18n-t keypath="welcome.ecosystem.body" tag="span">
+      <template #pinia>
+        <a href="https://pinia.vuejs.org/" target="_blank" rel="noopener">Pinia</a>
+      </template>
+      <template #vueRouter>
+        <a href="https://router.vuejs.org/" target="_blank" rel="noopener">Vue Router</a>
+      </template>
+      <template #vueTestUtils>
+        <a href="https://test-utils.vuejs.org/" target="_blank" rel="noopener">Vue Test Utils</a>
+      </template>
+      <template #devtools>
+        <a href="https://github.com/vuejs/devtools" target="_blank" rel="noopener">Vue Dev Tools</a>
+      </template>
+      <template #awesomeVue>
+        <a href="https://github.com/vuejs/awesome-vue" target="_blank" rel="noopener">{{
+          t('welcome.ecosystem.awesomeVue')
+        }}</a>
+      </template>
+    </i18n-t>
   </WelcomeItem>
 
   <WelcomeItem>
     <template #icon>
       <CommunityIcon />
     </template>
-    <template #heading>Community</template>
+    <template #heading>{{ t('welcome.community.heading') }}</template>
 
-    Got stuck? Ask your question on
-    <a href="https://chat.vuejs.org" target="_blank" rel="noopener">Vue Land</a>
-    (our official Discord server), or
-    <a href="https://stackoverflow.com/questions/tagged/vue.js" target="_blank" rel="noopener"
-      >StackOverflow</a
-    >. You should also follow the official
-    <a href="https://bsky.app/profile/vuejs.org" target="_blank" rel="noopener">@vuejs.org</a>
-    Bluesky account or the
-    <a href="https://x.com/vuejs" target="_blank" rel="noopener">@vuejs</a>
-    X account for latest news in the Vue world.
+    <i18n-t keypath="welcome.community.body" tag="span">
+      <template #vueLand>
+        <a href="https://chat.vuejs.org" target="_blank" rel="noopener">{{
+          t('welcome.community.vueLand')
+        }}</a>
+      </template>
+      <template #stackOverflow>
+        <a
+          href="https://stackoverflow.com/questions/tagged/vue.js"
+          target="_blank"
+          rel="noopener"
+          >StackOverflow</a
+        >
+      </template>
+      <template #bluesky>
+        <a href="https://bsky.app/profile/vuejs.org" target="_blank" rel="noopener">@vuejs.org</a>
+      </template>
+      <template #x>
+        <a href="https://x.com/vuejs" target="_blank" rel="noopener">@vuejs</a>
+      </template>
+    </i18n-t>
   </WelcomeItem>
 
   <WelcomeItem>
     <template #icon>
       <SupportIcon />
     </template>
-    <template #heading>Support Vue</template>
+    <template #heading>{{ t('welcome.support.heading') }}</template>
 
-    As an independent project, Vue relies on community backing for its sustainability. You can help
-    us by
-    <a href="https://vuejs.org/sponsor/" target="_blank" rel="noopener">becoming a sponsor</a>.
+    <i18n-t keypath="welcome.support.body" tag="span">
+      <template #becomingSponsor>
+        <a href="https://vuejs.org/sponsor/" target="_blank" rel="noopener">{{
+          t('welcome.support.becomingSponsor')
+        }}</a>
+      </template>
+    </i18n-t>
   </WelcomeItem>
 </template>
