@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix project-vue install",
+    "dev": "npm --prefix project-vue run dev",
+    "preview": "npm --prefix project-vue run preview",
+    "build": "npm --prefix project-vue run build",
+    "build-only": "npm --prefix project-vue run build-only",
+    "type-check": "npm --prefix project-vue run type-check",
+    "test:unit": "npm --prefix project-vue run test:unit --",
+    "lint": "npm --prefix project-vue run lint",
+    "format": "npm --prefix project-vue run format",
+    "opencode": "npm --prefix project-vue run opencode",
+    "deploy": "npm --prefix project-vue run deploy"
+  }
+}

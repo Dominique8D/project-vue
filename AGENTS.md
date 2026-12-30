@@ -1,37 +1,66 @@
 # Project instructions
 
-## Development and UI
+## Application
 
-- Read the relevant Vue components, views, styles, router/store code, localization files, and tests before changing them.
-- Follow existing Vue 3, TypeScript, and Composition API patterns. Keep component-specific behavior in the appropriate component or view.
-- Preserve semantic HTML, keyboard access, visible focus, responsive layouts, contrast, and reduced-motion behavior when changing the UI.
-- Keep styles scoped or colocated according to existing component patterns; avoid introducing a new styling system for a small change.
-- Keep Vue Router routes and navigation links aligned. Use Pinia for shared state when appropriate and follow existing store patterns.
-- Add or update focused tests in the existing Vitest and Vue Test Utils setup for behavior changes.
+- The HumblePiano Vue 3 and TypeScript app lives in `project-vue/`.
+- The repository root contains the sole README and npm scripts that forward to
+  the app. Run `npm run setup` to install dependencies under
+  `project-vue/node_modules`; run project scripts from the repository root.
+- Use the existing Vue, Vue Router, Pinia, and Vue I18n patterns. Do not add a
+  dependency for icons, styling, or simple UI behavior.
+- Remove starter-template code when replacing it; keep the project setup and
+  teaching guidance useful and aligned with the actual app.
+
+## UI and styling
+
+- Follow Vue 3 Composition API patterns and keep behavior with the relevant
+  component, view, router, or Pinia store.
+- Keep CSS out of Vue views and components. Put global and feature styles in
+  `project-vue/src/styles/`.
+- Define color values and concrete CSS sizes in `src/styles/tokens.css`; use
+  semantic custom properties everywhere else. This includes spacing,
+  typography, borders, radii, shadows, and responsive size ranges. Do not write
+  literal `rem` or pixel values in feature styles.
+- Use semantic palette names such as `ink`, `paper`, `wood`, `primary`, and
+  `secondary`, rather than naming tokens by hue. Keep color values centralized
+  in `src/styles/tokens.css`.
+- Support both light and dark modes, preserve responsive layouts, visible
+  keyboard focus, readable contrast, and reduced-motion preferences.
+- Keep the intro message as its own `/intro` route alongside the home route.
+  Theme selection follows the system initially and persists a visitor's manual
+  choice.
+- Use original inline SVGs or CSS for simple graphics. Do not add icon or
+  illustration packages.
 
 ## Translation and localization
 
-- Add matching visible copy to `project-vue/src/i18n/locales/en.ts` and `project-vue/src/i18n/locales/nl.ts`.
-- When translating UI copy or bilingual documentation, invoke the `translation` skill and follow its manual or automatic review workflow. Use `.opencode/skills/translation/SKILL.md` in OpenCode and `.github/skills/translation/SKILL.md` in GitHub Copilot.
-- Use Vue I18n's `useI18n().t()` or template `$t` for visible copy. Keep the supported locale list, locale switcher, and `document.documentElement.lang` synchronized.
+- Add matching visible UI copy to
+  `project-vue/src/i18n/locales/en.ts` and `nl.ts`.
+- Do not hardcode visible copy or the brand name in Vue templates; use Vue I18n
+  for rendered text, accessible labels, and the document title.
+- Use Vue I18n in components, keep the locale selector and
+  `document.documentElement.lang` synchronized, and retain the supported locale
+  list unless the user asks to change it.
+- When translating UI copy or bilingual documentation, use the translation
+  skill and follow its review workflow.
 
 ## Agent workflow
 
-- The default implementation mode is **Guide me** because this repository is intended to teach Vue. This is a recommendation, not an automatic selection: when a request does not specify a mode, ask the user to choose **Handle it**, **Collaborate**, or **Guide me**, and suggest **Guide me**.
-- Use consistent colored markers when presenting or confirming implementation modes: 🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me**.
-- After a selection, acknowledge it as `🔵 Handle it selected`, `🟣 Collaborate selected`, or `🟢 Guide me selected`.
-- Consult `.opencode/skills/project-workflows/SKILL.md` for task-specific workflows.
-- When adding or changing agent-related files, including agent definitions, skills, prompts, or workflows, update matching files in `.opencode/` and `.github/`.
-
-## Bundle size
-
-- For each feature that changes delivered site assets, consider and communicate the expected production bundle-size impact before implementation.
-- Prefer lightweight Vue solutions and avoid dependencies when they are not needed.
-- Measure the production JavaScript and CSS before and after a feature (raw and gzip) when feasible, and report the actual delta.
-- Use 10 KB gzip of additional JavaScript and CSS per feature as a soft review threshold: discuss an expected increase above it, but do not treat it as a hard cap.
+- When no mode is specified, ask the user to choose **Handle it**,
+  **Collaborate**, or **Guide me**; suggest **Guide me** for this Vue teaching
+  repository.
+- Use 🔵 **Handle it**, 🟣 **Collaborate**, and 🟢 **Guide me** consistently when
+  presenting and confirming modes.
+- Consult `.opencode/skills/project-workflows/SKILL.md` for task-specific
+  guidance.
+- When changing agent definitions, skills, prompts, or workflows, update the
+  matching OpenCode and GitHub Copilot files.
 
 ## Validation and publishing
 
-- Run `npm run test:unit -- --run`, `npm run build`, and `npm run lint` from `project-vue/` when relevant to the change.
-- Keep documentation concise, actionable, and specific to verified project behavior.
-- Never commit, push, or deploy without the user's explicit approval.
+- Run relevant checks from the repository root: `npm run test:unit -- --run`,
+  `npm run build`, and `npm run lint`.
+- For delivered asset changes, measure raw and gzip JavaScript/CSS sizes when
+  feasible; treat 10 KB gzip of additional JS and CSS per feature as a soft
+  review threshold.
+- Never commit, push, deploy, or publish without the user's explicit approval.

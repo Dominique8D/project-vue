@@ -1,0 +1,88 @@
+.theme-switcher {
+  display: grid;
+  width: var(--size-control);
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--size-control-border) solid var(--color-wood-deep);
+  border-radius: var(--radius-small);
+  color: var(--color-key-light);
+  background: var(--color-key-dark);
+  box-shadow: var(--shadow-control);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.theme-switcher:hover {
+  color: var(--color-key-dark);
+  background: var(--color-primary);
+}
+
+[data-theme='dark'] .theme-switcher {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+[data-theme='dark'] .theme-switcher:hover {
+  color: var(--color-key-dark);
+}
+
+.theme-mode-icon {
+  width: var(--size-theme-icon);
+  height: var(--size-theme-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.language-switcher {
+  position: relative;
+  display: inline-flex;
+  min-height: var(--size-control);
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-3);
+  border: var(--size-control-border) solid var(--color-wood-deep);
+  border-radius: var(--radius-small);
+  color: var(--color-key-dark);
+  background: var(--color-key-light);
+  box-shadow: var(--shadow-control);
+  cursor: pointer;
+}
+
+.language-switcher__label {
+  font-size: var(--font-size-small);
+  font-weight: 650;
+}
+
+.language-switcher select {
+  max-width: var(--language-select-width);
+  padding: 0 var(--space-4) 0 0;
+  appearance: none;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.language-switcher option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.language-switcher__chevron {
+  position: absolute;
+  right: var(--space-2);
+  width: var(--size-chevron);
+  height: var(--size-chevron);
+  fill: none;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}

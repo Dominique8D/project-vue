@@ -46,6 +46,6 @@ For documentation, do not ask for review of every common word. Summarize the out
 
 - Verify both language versions contain the same intended information and contain no untranslated source copy unless a code term or name is intentionally retained.
 - Verify UI keys and navigation or documentation registrations.
-- Run `npm run test:unit -- --run` and `npm run build` from `project-vue/` for UI or integration changes.
+- Run `npm run test:unit -- --run` and `npm run build` from the repository root for UI or integration changes.
 - Run `npm run lint` when relevant.
 - Do not commit, deploy, or publish without explicit user approval.

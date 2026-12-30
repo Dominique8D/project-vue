@@ -1,0 +1,95 @@
+#app,
+.site-shell {
+  min-height: 100svh;
+}
+
+.site-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--color-page);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  width: min(100% - var(--space-5), var(--content-width));
+  margin-inline: auto;
+  padding-block: var(--space-4);
+}
+
+.site-brand {
+  display: inline-flex;
+  width: fit-content;
+  overflow: hidden;
+  border: var(--size-frame-border) solid var(--color-wood-deep);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-control);
+  font-size: var(--font-size-brand);
+  font-weight: 750;
+  letter-spacing: var(--letter-spacing-brand);
+  white-space: nowrap;
+}
+
+.site-brand__humble,
+.site-brand__piano {
+  padding: var(--size-brand-padding-block) var(--size-brand-padding-inline);
+}
+
+.site-brand__humble {
+  color: var(--color-key-light);
+  background: var(--color-key-dark);
+}
+
+.site-brand__piano {
+  color: var(--color-key-dark);
+  background: var(--color-key-light);
+}
+
+.site-navigation {
+  display: flex;
+  margin-inline: auto;
+  overflow: hidden;
+  border: var(--size-frame-border) solid var(--color-wood-deep);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-control);
+}
+
+.site-navigation__key {
+  display: inline-flex;
+  min-height: var(--size-control);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--font-size-navigation);
+  font-weight: 700;
+  transition: filter 0.2s ease;
+}
+
+.site-navigation__key:nth-child(odd) {
+  color: var(--color-key-light);
+  background: var(--color-key-dark);
+}
+
+.site-navigation__key:nth-child(even) {
+  color: var(--color-key-dark);
+  background: var(--color-key-light);
+}
+
+.site-navigation__key:hover {
+  filter: brightness(1.15);
+}
+
+.site-navigation__key.router-link-exact-active {
+  box-shadow: inset 0 var(--size-active-underline-offset) var(--color-primary);
+}
+
+.site-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

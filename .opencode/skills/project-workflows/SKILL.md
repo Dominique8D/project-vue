@@ -1,22 +1,24 @@
 ---
 name: project-workflows
-description: Use when changing this Vue project's UI, localization, routing, state, tests, documentation, or OpenCode setup.
+description: Use when changing this Vue project's UI, localization, routing, state, tests, documentation, or agent setup.
 ---
 
-## Changing the UI
+## UI and styling
 
-1. Read the relevant Vue single-file components and views before editing.
-2. Follow the local Composition API and scoped-style patterns.
-3. Keep markup semantic and layouts responsive; preserve keyboard access, visible focus, and reduced-motion behavior.
-4. Update or add focused Vitest and Vue Test Utils coverage for behavior changes.
-5. Keep styles colocated with the component unless this project's existing global assets already define the relevant behavior.
+1. Read the relevant Vue components, views, router/store code, styles, and tests before editing.
+2. Follow Vue 3 Composition API patterns and keep styles outside views and components in `project-vue/src/styles/`.
+3. Keep color values and all concrete CSS lengths in `src/styles/tokens.css`; use semantic custom properties elsewhere. Use semantic palette names such as `ink`, `paper`, `wood`, `primary`, and `secondary` rather than naming tokens by hue. Do not write raw `rem` or pixel values in feature styles, including for spacing, typography, borders, radii, shadows, or responsive sizes.
+4. Preserve semantic HTML, keyboard access, visible focus, contrast, responsive layouts, and reduced-motion behavior.
+5. Support light and dark themes. Theme selection follows the system initially and stores a manual choice; keep the intro message as its own `/intro` route.
+6. Use original SVG or CSS graphics; do not add dependencies for icons or simple presentation.
+7. Add focused Vitest and Vue Test Utils coverage for behavior changes.
 
-## Adding or changing translations
+## Translation and localization
 
-1. Update matching keys in `project-vue/src/i18n/locales/en.ts` and `project-vue/src/i18n/locales/nl.ts`.
-2. Use `useI18n().t()` or the existing `$t` template helper instead of hardcoded visible copy.
-3. Keep `SUPPORTED_LOCALES` and the language selector in sync, and synchronize `document.documentElement.lang` when locale behavior is changed.
-4. Invoke the `translation` skill before translating UI copy or bilingual documentation.
+1. Invoke the `translation` skill before translating UI copy or bilingual documentation.
+2. Add matching UI keys to `project-vue/src/i18n/locales/en.ts` and `nl.ts`.
+3. Use `useI18n().t()` or `$t` for visible UI copy, accessible labels, and the brand name; do not hardcode rendered text in templates.
+4. Keep supported locales, the language selector, `document.documentElement.lang`, and the document title synchronized.
 
 ## Routing and state
 
@@ -24,34 +26,28 @@ description: Use when changing this Vue project's UI, localization, routing, sta
 2. Keep route definitions and navigation links consistent.
 3. Use Pinia and existing store patterns for state shared across components; keep component state local.
 
+## Documentation and agent files
+
+1. Inspect the relevant app, scripts, configuration, and current documentation before describing behavior.
+2. Keep instructions concise, actionable, and specific to verified project behavior.
+3. When changing agent definitions, skills, prompts, or workflows, update corresponding files in both `.opencode/` and `.github/`.
+4. Treat the repository root README as the canonical project guide; use `npm run setup` to install dependencies and run npm scripts from the repository root.
+
 ## Bundle size
 
-1. For each feature that changes delivered assets, consider and communicate the expected production bundle-size impact before implementation.
+1. Consider and communicate production bundle-size impact before implementing delivered-asset changes.
 2. Prefer lightweight solutions and avoid dependencies when they are not needed.
-3. Measure production JavaScript and CSS before and after a feature (raw and gzip) when feasible, and report the actual delta.
-4. Use 10 KB gzip of additional JavaScript and CSS per feature as a soft review threshold: discuss an expected increase above it, but do not treat it as a hard cap.
-
-## Writing documentation or blog content
-
-1. Inspect the relevant Vue components, configuration, scripts, tests, and current documentation before describing implementation behavior.
-2. Distinguish current behavior from historical attempts or GitHub settings that cannot be confirmed from the repository.
-3. For a repository feature, explain the need, design decisions, implementation, usage steps, and next step or takeaway.
-4. Keep actionable steps in the order the reader will perform them and explain commands before referring to them.
-5. Include gotchas only when supported by the project or a verified source.
-6. Keep localized documentation aligned and natural; do not invent results, configuration, or user experiences.
+3. Measure raw and gzip JavaScript/CSS sizes before and after when feasible, and report the actual delta.
+4. Use 10 KB gzip of additional JavaScript and CSS per feature as a soft review threshold.
 
 ## OpenCode
 
-1. Run `npm run opencode` from `project-vue/`. The launcher reuses an existing executable or installs OpenCode in the Codespace user environment when needed.
-2. In OpenCode, use `/connect` to configure a provider and `/models` to choose an available model.
-3. Never add provider credentials to project files. Check the provider's privacy, pricing, and usage limits.
-4. OpenCode reads the repository-level `AGENTS.md` and this skill file for project guidance.
-5. When changing agent definitions, skills, prompts, or workflows, update matching files in `.opencode/` and `.github/`.
+1. Run `npm run opencode` from the repository root.
+2. Use `/connect` to configure a provider and `/models` to choose an available model.
+3. Never add provider credentials to project files; review provider privacy, pricing, and usage terms.
+4. OpenCode reads the repository-level `AGENTS.md` and this workflow skill.
 
 ## Validation
 
-- Run unit tests with `npm run test:unit -- --run`.
-- Run the production type-check and build with `npm run build`.
-- Run lint with `npm run lint`.
-- Run commands from `project-vue/`.
-- Publish with `npm run deploy` only after explicit user approval.
+- Run `npm run test:unit -- --run`, `npm run build`, and `npm run lint` from the repository root when relevant.
+- Do not commit, deploy, or publish without explicit user approval.

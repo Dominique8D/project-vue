@@ -1,23 +1,42 @@
-# project-vue
+# HumblePiano
 
-A Vue 3 and TypeScript application built with Vite. The application and its npm
-package are in [`project-vue/`](./project-vue/).
+HumblePiano is a small Vue 3 and TypeScript website built with Vite. It has a
+piano-inspired home page and a separate intro-message page, with light and dark
+themes.
+
+The application lives in [`project-vue/`](./project-vue/). Root npm scripts
+forward commands to the app so setup and development run from the repository
+root without an npm workspace. Its styling is external to Vue views and
+components, with shared theme tokens in
+[`src/styles/`](./project-vue/src/styles/). The theme follows the system setting
+until a visitor selects a mode; that choice is saved in the browser.
+
+## Architecture and conventions
+
+- The home page is `/`; the intro message is a separate `/intro` page.
+- Visible copy, accessible labels, the brand name, and the document title come
+  from the English and Dutch Vue I18n files.
+- Color values and every concrete CSS size live in `project-vue/src/styles/tokens.css`.
+  Semantic palette tokens include `ink`, `paper`, `wood`, `primary`, and `secondary`; feature styles contain no raw `rem` or pixel values.
+- Backgrounds use solid theme surfaces; piano-key navigation and original SVG
+  graphics provide the visual identity without added packages.
+- The theme follows the system setting until a visitor chooses a mode, then
+  saves that choice in the browser.
+- This is the single project README. Root npm scripts forward to the app, and
+  app dependencies stay under `project-vue/node_modules`.
 
 ## Set up the project
 
-Run these commands from the repository root:
+Run all commands from the repository root:
 
 ```sh
-cd project-vue
-npm install
+npm run setup
 npm run dev
 ```
 
 Vite prints the local development URL when the server starts.
 
 ## Use OpenCode in Codespaces
-
-From the `project-vue/` directory, run:
 
 ```sh
 npm run opencode
@@ -28,21 +47,16 @@ the Codespace user environment on first use. In OpenCode, use `/connect` to
 configure a provider and `/models` to select a model. Review the provider's
 privacy, usage, and pricing terms; do not put credentials in the repository.
 
-OpenCode uses the repository's [AGENTS.md](./AGENTS.md) instructions and the
-project workflow skill at
-[.opencode/skills/project-workflows/SKILL.md](./.opencode/skills/project-workflows/SKILL.md).
-The repository also provides `implementation-modes` agents and a `translation`
-skill for OpenCode and GitHub Copilot in `.opencode/` and `.github/`.
+OpenCode uses the repository's [AGENTS.md](./AGENTS.md) instructions and its
+project workflow skill. This repository also provides implementation-mode
+guidance and a translation skill for OpenCode and GitHub Copilot in `.opencode/`
+and `.github/`.
 
-Because this repository teaches Vue, **Guide me** is the default
-implementation-mode suggestion. It explains repository-specific Vue concepts
-and provides an ordered plan without editing or changing project state.
-**Handle it** implements directly, while **Collaborate** implements with pauses
-for significant decisions.
+Because this repository teaches Vue, **Guide me** is the suggested default
+implementation mode. **Handle it** implements directly, while **Collaborate**
+pauses for significant decisions.
 
 ## Checks
-
-Run from `project-vue/`:
 
 ```sh
 npm run test:unit -- --run
@@ -50,15 +64,13 @@ npm run build
 npm run lint
 ```
 
-## Bundle size
+## Styling and dependencies
 
-For each feature that changes delivered site assets, consider and communicate
-the expected production bundle-size impact before implementation. Prefer
-lightweight Vue solutions and avoid dependencies when they are not needed.
-Measure the production JavaScript and CSS before and after a feature (raw and
-gzip) when feasible, and report the actual delta. Use 10 KB gzip of additional
-JavaScript and CSS per feature as a soft review threshold: discuss an expected
-increase above it, but do not treat it as a hard cap.
+Use the existing Vue and TypeScript dependencies; do not add packages for
+icons, styling, or simple UI behavior. Put shared styles in `src/styles/`,
+centralize colors and all concrete CSS sizes in `tokens.css`, and keep both
+light and dark themes accessible. Do not write raw `rem` or pixel values in
+feature styles.
 
 ## Deployment
 

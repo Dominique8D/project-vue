@@ -1,0 +1,107 @@
+.landing {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: clamp(var(--space-4), 6vw, var(--space-7));
+  background: var(--color-page);
+}
+
+.landing__casing {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: min(100%, var(--content-width));
+  min-height: var(--home-panel-height);
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-4);
+  overflow: hidden;
+  padding: clamp(var(--space-5), 8vw, var(--space-7));
+  border: var(--size-casing-border) solid var(--color-wood-deep);
+  border-radius: var(--radius-large);
+  background: var(--color-wood);
+  box-shadow: var(--shadow-home-casing);
+  text-align: center;
+}
+
+.landing__piano {
+  z-index: 1;
+  width: var(--size-home-piano);
+  filter: drop-shadow(var(--shadow-piano));
+}
+
+.landing__casing h1 {
+  z-index: 1;
+  max-width: 18ch;
+  margin: 0;
+  color: var(--color-key-light);
+  font-size: var(--font-size-home-title);
+  line-height: 1.1;
+}
+
+.landing__keyboard {
+  display: grid;
+  width: min(100%, var(--home-keyboard-width));
+  aspect-ratio: 8 / 1;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  overflow: hidden;
+  border: var(--size-keyboard-border) solid var(--color-key-dark);
+  border-radius: var(--radius-small);
+  background: var(--color-key-light);
+  box-shadow: var(--shadow-keyboard);
+}
+
+.landing__key {
+  position: relative;
+  border-right: var(--size-hairline) solid var(--color-wood-deep);
+  background: var(--color-key-light);
+}
+
+.landing__key:nth-child(7n + 1)::after,
+.landing__key:nth-child(7n + 3)::after,
+.landing__key:nth-child(7n + 5)::after,
+.landing__key:nth-child(7n + 6)::after {
+  position: absolute;
+  top: 0;
+  right: -40%;
+  z-index: 1;
+  width: 72%;
+  height: 62%;
+  border-radius: 0 0 var(--radius-small) var(--radius-small);
+  background: var(--color-key-dark);
+  content: '';
+}
+
+.piano-mark {
+  display: block;
+  aspect-ratio: var(--aspect-piano-mark);
+  padding: var(--size-piano-mark-padding);
+  border: var(--size-piano-mark-border) solid var(--color-primary);
+  border-radius: var(--radius-small);
+  background: var(--color-key-dark);
+}
+
+.piano-mark__keybed {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-key-light);
+}
+
+.piano-mark__key {
+  position: relative;
+  flex: 1;
+  border-right: var(--size-hairline) solid var(--color-wood-deep);
+}
+
+.piano-mark__key--black-after::after {
+  position: absolute;
+  top: 0;
+  right: calc(0% - var(--piano-black-key-overlap));
+  z-index: 1;
+  width: var(--piano-black-key-width);
+  height: var(--piano-black-key-height);
+  background: var(--color-key-dark);
+  content: '';
+}
+
