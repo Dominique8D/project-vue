@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+  <rect x="2" y="2" width="60" height="44" rx="4" fill="CanvasText"/>
+  <path d="M7 8h50v32H7z" fill="Canvas"/>
+  <path d="M17 8v32m10-32v32m10-32v32m10-32v32" fill="none" stroke="CanvasText" stroke-width="2"/>
+  <path d="M14 8h6v17h-6zm10 0h6v17h-6zm20 0h6v17h-6z" fill="CanvasText"/>
+</svg>
