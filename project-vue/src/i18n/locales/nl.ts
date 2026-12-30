@@ -11,6 +11,8 @@ export default {
       label: 'Hoofdnavigatie',
     },
     languageLabel: 'Taal',
+    languageEnglish: 'Engels',
+    languageDutch: 'Nederlands',
     theme: {
       dark: 'Schakel over naar donkere modus',
       light: 'Schakel over naar lichte modus',

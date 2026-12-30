@@ -40,49 +40,81 @@
 .language-switcher {
   position: relative;
   display: inline-flex;
-  min-height: var(--size-control);
+}
+
+.language-switcher__trigger {
+  display: inline-flex;
+  min-block-size: var(--size-control);
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding: 0 var(--space-3);
   border: var(--size-control-border) solid var(--color-wood-deep);
   border-radius: var(--radius-small);
   color: var(--color-key-dark);
   background: var(--color-key-light);
   box-shadow: var(--shadow-control);
-  cursor: pointer;
+  font-weight: 700;
 }
 
-.language-switcher__label {
-  font-size: var(--font-size-small);
-  font-weight: 650;
+.language-switcher__trigger:hover {
+  background: var(--color-page);
 }
 
-.language-switcher select {
-  max-width: var(--language-select-width);
-  padding: 0 var(--space-4) 0 0;
-  appearance: none;
-  border: 0;
-  color: inherit;
-  background: transparent;
-  font: inherit;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-.language-switcher option {
-  color: var(--color-text);
-  background: var(--color-surface);
+.language-switcher__flag {
+  display: block;
+  inline-size: auto;
+  block-size: var(--size-language-flag-height);
+  flex: none;
+  border: var(--size-control-border) solid var(--color-border);
+  border-radius: var(--radius-small);
 }
 
 .language-switcher__chevron {
-  position: absolute;
-  right: var(--space-2);
   width: var(--size-chevron);
   height: var(--size-chevron);
+  margin-inline-start: var(--space-1);
   fill: none;
-  pointer-events: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.75;
+}
+
+.language-switcher__menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-1));
+  inset-inline-end: 0;
+  z-index: var(--layer-popover);
+  min-inline-size: var(--size-language-menu-width);
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: var(--size-control-border) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-key-light);
+  box-shadow: var(--shadow-control);
+}
+
+.language-switcher__option {
+  display: flex;
+  width: 100%;
+  min-block-size: var(--size-control);
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-small);
+  color: var(--color-key-dark);
+  background: transparent;
+  text-align: start;
+}
+
+.language-switcher__option:hover,
+.language-switcher__option:focus-visible {
+  background: var(--color-page);
+}
+
+.language-switcher__option[aria-checked='true'] {
+  background: var(--color-primary);
+  font-weight: 700;
 }

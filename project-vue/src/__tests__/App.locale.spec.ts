@@ -77,12 +77,46 @@ describe('HumblePiano site shell', () => {
   it('switches localized copy and keeps the document language in sync', async () => {
     const wrapper = await mountApp()
 
-    await wrapper.find('#locale-select').setValue('nl')
+    await wrapper.find('.language-switcher__trigger').trigger('click')
+    await wrapper.find('[role="menuitemradio"][aria-checked="false"]').trigger('click')
 
     expect(wrapper.find('.landing h1').text()).toBe('Laat de muziek beginnen.')
     expect(wrapper.find('.site-navigation').text()).toContain('Intro')
     expect(document.documentElement.lang).toBe('nl')
+    expect(wrapper.find('.language-switcher__trigger').attributes('aria-label')).toBe(
+      'Taal: Nederlands',
+    )
+    expect(wrapper.find('.language-switcher__trigger').text()).not.toContain('Nederlands')
     wrapper.unmount()
+  })
+
+  it('shows local flags and supports keyboard navigation in the language menu', async () => {
+    const wrapper = await mountApp()
+    document.body.appendChild(wrapper.element)
+    const trigger = wrapper.find('.language-switcher__trigger')
+
+    expect(trigger.find('.language-switcher__flag').attributes('src')).toBe(
+      'https://flagcdn.com/gb.svg',
+    )
+    await trigger.trigger('keydown', { key: 'ArrowDown' })
+
+    const items = wrapper.findAll('[role="menuitemradio"]')
+    expect(items.map((item) => item.text())).toEqual(['English', 'Dutch'])
+    expect(
+      items.map((item) => item.find('.language-switcher__flag').attributes('src')),
+    ).toEqual([
+      'https://flagcdn.com/gb.svg',
+      'https://flagcdn.com/nl.svg',
+    ])
+    expect(document.activeElement).toBe(items[0].element)
+
+    await wrapper.find('[role="menu"]').trigger('keydown', { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(items[1].element)
+
+    await wrapper.find('[role="menu"]').trigger('keydown', { key: 'Escape' })
+    expect(document.activeElement).toBe(trigger.element)
+    wrapper.unmount()
+    wrapper.element.remove()
   })
 
   it('starts with the system theme and remembers a manual selection', async () => {

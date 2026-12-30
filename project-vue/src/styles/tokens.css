@@ -38,7 +38,7 @@
   --intro-copy-width: 34rem;
   --home-panel-height: min(68svh, 48rem);
   --home-keyboard-width: 40rem;
-  --language-select-width: 4rem;
+  --size-language-menu-width: 11rem;
   --aspect-piano-mark: 30 / 19;
   --piano-black-key-overlap: 40%;
   --piano-black-key-width: 72%;
@@ -57,6 +57,7 @@
   --size-brand-padding-inline: var(--space-2);
   --size-theme-icon: 1.375rem;
   --size-chevron: 0.875rem;
+  --size-language-flag-height: 1.5rem;
   --size-piano-mark-padding: var(--space-1);
   --size-piano-mark-border: var(--size-frame-border);
   --size-intro-piano: clamp(5rem, 15vw, 8rem);
@@ -84,6 +85,7 @@
 
   --focus-width: 0.125rem;
   --focus-offset: 0.125rem;
+  --layer-popover: 10;
   --duration-reduced: 0.01ms;
   --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
 }

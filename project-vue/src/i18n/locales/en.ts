@@ -11,6 +11,8 @@ export default {
       label: 'Main navigation',
     },
     languageLabel: 'Language',
+    languageEnglish: 'English',
+    languageDutch: 'Dutch',
     theme: {
       dark: 'Switch to dark mode',
       light: 'Switch to light mode',
