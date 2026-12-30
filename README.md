@@ -31,6 +31,14 @@ privacy, usage, and pricing terms; do not put credentials in the repository.
 OpenCode uses the repository's [AGENTS.md](./AGENTS.md) instructions and the
 project workflow skill at
 [.opencode/skills/project-workflows/SKILL.md](./.opencode/skills/project-workflows/SKILL.md).
+The repository also provides `implementation-modes` agents and a `translation`
+skill for OpenCode and GitHub Copilot in `.opencode/` and `.github/`.
+
+Because this repository teaches Vue, **Guide me** is the default
+implementation-mode suggestion. It explains repository-specific Vue concepts
+and provides an ordered plan without editing or changing project state.
+**Handle it** implements directly, while **Collaborate** implements with pauses
+for significant decisions.
 
 ## Checks
 
@@ -41,6 +49,16 @@ npm run test:unit -- --run
 npm run build
 npm run lint
 ```
+
+## Bundle size
+
+For each feature that changes delivered site assets, consider and communicate
+the expected production bundle-size impact before implementation. Prefer
+lightweight Vue solutions and avoid dependencies when they are not needed.
+Measure the production JavaScript and CSS before and after a feature (raw and
+gzip) when feasible, and report the actual delta. Use 10 KB gzip of additional
+JavaScript and CSS per feature as a soft review threshold: discuss an expected
+increase above it, but do not treat it as a hard cap.
 
 ## Deployment
 
