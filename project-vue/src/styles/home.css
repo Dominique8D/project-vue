@@ -39,6 +39,19 @@
   line-height: 1.1;
 }
 
+.landing__heading {
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.landing__subtitle {
+  margin: 0;
+  color: var(--color-key-light);
+  font-size: var(--font-size-large);
+}
+
 .piano-tool {
   display: grid;
   width: min(100%, var(--home-keyboard-width));
@@ -46,13 +59,6 @@
   gap: var(--space-2);
 }
 
-.piano-tool__title {
-  margin: 0;
-  color: var(--color-key-light);
-  font-size: var(--font-size-large);
-}
-
-.piano-tool__instruction,
 .piano-tool__error {
   margin: 0;
   color: var(--color-key-light);

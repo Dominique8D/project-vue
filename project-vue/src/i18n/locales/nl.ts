@@ -23,11 +23,10 @@ export default {
     message: 'Een plek voor muziek.',
   },
   home: {
-    tagline: 'Laat de muziek beginnen.',
+    title: 'Welkom bij HumblePiano',
+    subtitle: 'Probeer de piano gerust uit en veel plezier.',
   },
   piano: {
-    title: 'Piano',
-    instruction: 'Tik of klik op een pianotoets om te spelen.',
     keyLabel: 'Pianotoets {note}',
     unsupported: 'Web Audio wordt niet ondersteund door deze browser.',
   },

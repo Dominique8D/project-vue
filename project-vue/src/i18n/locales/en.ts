@@ -23,11 +23,10 @@ export default {
     message: 'A little space for music.',
   },
   home: {
-    tagline: 'Let the music begin.',
+    title: 'Welcome to HumblePiano',
+    subtitle: 'Feel free to try out the piano and have fun.',
   },
   piano: {
-    title: 'Piano',
-    instruction: 'Tap or click a key to play.',
     keyLabel: 'Piano key {note}',
     unsupported: 'This browser does not support Web Audio.',
   },

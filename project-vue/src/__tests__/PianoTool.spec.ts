@@ -127,10 +127,6 @@ describe('PianoTool', () => {
   it('renders a localized chromatic octave of accessible piano keys', () => {
     const wrapper = mountPiano('nl')
 
-    expect(wrapper.get('h2').text()).toBe('Piano')
-    expect(wrapper.get('.piano-tool__instruction').text()).toBe(
-      'Tik of klik op een pianotoets om te spelen.',
-    )
     expect(wrapper.findAll('.piano-tool__key')).toHaveLength(13)
     expect(wrapper.find('[aria-label="Pianotoets C♯4"]').exists()).toBe(true)
 

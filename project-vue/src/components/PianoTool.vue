@@ -22,9 +22,7 @@ function handleClick(note: number, event: MouseEvent) {
 </script>
 
 <template>
-  <section class="piano-tool" aria-labelledby="piano-tool-title">
-    <h2 id="piano-tool-title" class="piano-tool__title">{{ t('piano.title') }}</h2>
-    <p class="piano-tool__instruction">{{ t('piano.instruction') }}</p>
+  <section class="piano-tool">
     <div class="piano-tool__frame">
       <div class="piano-tool__keyboard">
         <button

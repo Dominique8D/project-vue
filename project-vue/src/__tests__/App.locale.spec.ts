@@ -62,7 +62,12 @@ describe('HumblePiano site shell', () => {
     ])
     expect(wrapper.find('.site-brand').text()).toBe('HumblePiano')
     expect(document.title).toBe('HumblePiano')
-    expect(wrapper.find('.landing').text()).toContain('Let the music begin.')
+    expect(wrapper.find('.landing h1').text()).toBe(
+      'Welcome to HumblePiano',
+    )
+    expect(wrapper.find('.landing__subtitle').text()).toBe(
+      'Feel free to try out the piano and have fun.',
+    )
 
     await wrapper.find('.site-navigation a[href="/intro"]').trigger('click')
     await flushPromises()
@@ -80,7 +85,12 @@ describe('HumblePiano site shell', () => {
     await wrapper.find('.language-switcher__trigger').trigger('click')
     await wrapper.find('[role="menuitemradio"][aria-checked="false"]').trigger('click')
 
-    expect(wrapper.find('.landing h1').text()).toBe('Laat de muziek beginnen.')
+    expect(wrapper.find('.landing h1').text()).toBe(
+      'Welkom bij HumblePiano',
+    )
+    expect(wrapper.find('.landing__subtitle').text()).toBe(
+      'Probeer de piano gerust uit en veel plezier.',
+    )
     expect(wrapper.find('.site-navigation').text()).toContain('Intro')
     expect(document.documentElement.lang).toBe('nl')
     expect(wrapper.find('.language-switcher__trigger').attributes('aria-label')).toBe(
