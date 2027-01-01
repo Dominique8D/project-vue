@@ -44,6 +44,13 @@
 - When translating UI copy or bilingual documentation, use the translation
   skill and follow its review workflow.
 
+## Tests
+
+- At the top of each test file, define test inputs and expected values as named
+  `const`s, including text, selectors, fixtures, and numbers. This includes
+  error messages and console-log text; reference the constants in test cases
+  instead of repeating inline literals.
+
 ## Agent workflow
 
 - When no mode is specified, ask the user to choose **Handle it**,

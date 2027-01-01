@@ -23,6 +23,11 @@
   --color-focus: var(--color-secondary);
   --color-border: color-mix(in srgb, var(--palette-ink) 24%, transparent);
   --color-shadow: color-mix(in srgb, var(--palette-ink) 24%, transparent);
+  --color-gospel-backdrop: color-mix(in srgb, var(--palette-ink) 72%, transparent);
+  --color-gospel-gradient-start: color-mix(in srgb, var(--color-surface) 88%, var(--color-primary));
+  --color-gospel-gradient-end: color-mix(in srgb, var(--color-surface) 80%, var(--color-secondary));
+  --color-gospel-button-start: color-mix(in srgb, var(--color-primary) 72%, var(--color-surface));
+  --color-gospel-button-end: color-mix(in srgb, var(--color-secondary) 35%, var(--color-primary));
 
   --space-1: 0.375rem;
   --space-2: 0.75rem;
@@ -45,6 +50,13 @@
   --home-keyboard-aspect-ratio: 3 / 1;
   --home-keyboard-grid-columns: 24;
   --size-language-menu-width: 11rem;
+  --gospel-widget-inset: var(--space-4);
+  --gospel-overlay-padding: var(--space-3);
+  --gospel-dialog-width: min(42rem, calc(100vw - var(--space-5)));
+  --gospel-dialog-height: min(86svh, 52rem);
+  --gospel-dialog-padding: clamp(var(--space-3), 5vw, var(--space-5));
+  --gospel-bubble-width: min(20rem, calc(100vw - var(--space-5)));
+  --gospel-action-min-width: 10rem;
   --aspect-piano-mark: 30 / 19;
   --piano-black-key-overlap: 40%;
   --piano-black-key-width: 72%;
@@ -62,6 +74,9 @@
   --size-brand-padding-block: var(--space-1);
   --size-brand-padding-inline: var(--space-2);
   --size-theme-icon: 1.375rem;
+  --size-gospel-trigger: 3.75rem;
+  --size-gospel-icon: 2rem;
+  --size-gospel-question-stroke: 0.125rem;
   --size-chevron: 0.875rem;
   --size-language-flag-height: 1.5rem;
   --size-piano-mark-padding: var(--space-1);
@@ -80,12 +95,13 @@
   --letter-spacing-brand: -0.06em;
 
   --shadow-control: 0 0.25rem 0.75rem var(--color-shadow);
+  --shadow-gospel-glow: 0 0 1rem 0.125rem color-mix(in srgb, var(--color-primary) 60%, transparent);
+  --shadow-gospel-glow-strong: 0 0 1.5rem 0.25rem
+    color-mix(in srgb, var(--color-secondary) 70%, transparent);
+  --shadow-gospel-dialog: 0 1.5rem 4rem var(--color-shadow);
   --shadow-intro-panel:
-    inset 0 0 0 var(--size-inset-border) var(--color-wood-deep),
-    0 1.5rem 3rem var(--color-shadow);
-  --shadow-home-casing:
-    inset 0 0 0 0.5rem var(--color-wood),
-    0 1.75rem 3.5rem var(--color-shadow);
+    inset 0 0 0 var(--size-inset-border) var(--color-wood-deep), 0 1.5rem 3rem var(--color-shadow);
+  --shadow-home-casing: inset 0 0 0 0.5rem var(--color-wood), 0 1.75rem 3.5rem var(--color-shadow);
   --shadow-keyboard: 0 0.75rem 1rem var(--color-shadow);
   --shadow-piano: 0 0.75rem 0.75rem var(--color-shadow);
   --shadow-piano-black-key: 0 var(--size-hairline) var(--space-1) var(--color-shadow);
@@ -93,7 +109,10 @@
   --focus-width: 0.125rem;
   --focus-offset: 0.125rem;
   --layer-popover: 10;
+  --layer-gospel-widget: 20;
+  --layer-gospel-dialog: 100;
   --duration-reduced: 0.01ms;
+  --duration-gospel-pulse: 2.4s;
   --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
 }
 

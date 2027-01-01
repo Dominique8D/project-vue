@@ -12,6 +12,7 @@ description: Use when changing this Vue project's UI, localization, routing, sta
 5. Support light and dark themes. Theme selection follows the system initially and stores a manual choice; keep the intro message as its own `/intro` route.
 6. Use original SVG or CSS graphics; do not add dependencies for icons or simple presentation.
 7. Add focused Vitest and Vue Test Utils coverage for behavior changes.
+8. Define test inputs and expected values as named `const`s at the top of each test file, including text, selectors, fixtures, and numbers. This includes error and console-log text; use the constants in test cases instead of repeating inline literals.
 
 ## Translation and localization
 
