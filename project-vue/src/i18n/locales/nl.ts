@@ -25,4 +25,10 @@ export default {
   home: {
     tagline: 'Laat de muziek beginnen.',
   },
+  piano: {
+    title: 'Piano',
+    instruction: 'Tik of klik op een pianotoets om te spelen.',
+    keyLabel: 'Pianotoets {note}',
+    unsupported: 'Web Audio wordt niet ondersteund door deze browser.',
+  },
 } as const

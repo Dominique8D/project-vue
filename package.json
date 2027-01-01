@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "preinstall": "node -e \"console.error('Dependencies are installed in project-vue/. From the repo root, run: npm run setup'); process.exit(1)\"",
     "setup": "npm --prefix project-vue install",
     "dev": "npm --prefix project-vue run dev",
     "preview": "npm --prefix project-vue run preview",

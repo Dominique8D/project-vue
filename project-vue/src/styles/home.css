@@ -39,37 +39,97 @@
   line-height: 1.1;
 }
 
-.landing__keyboard {
+.piano-tool {
   display: grid;
   width: min(100%, var(--home-keyboard-width));
-  aspect-ratio: 8 / 1;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.piano-tool__title {
+  margin: 0;
+  color: var(--color-key-light);
+  font-size: var(--font-size-large);
+}
+
+.piano-tool__instruction,
+.piano-tool__error {
+  margin: 0;
+  color: var(--color-key-light);
+}
+
+.piano-tool__frame {
+  width: 100%;
+  padding: var(--size-piano-mark-padding);
+  border: var(--size-piano-mark-border) solid var(--color-primary);
+  border-radius: var(--radius-small);
+  background: var(--color-key-dark);
+  box-shadow: var(--shadow-piano);
+}
+
+.piano-tool__keyboard {
+  display: grid;
+  width: 100%;
+  aspect-ratio: var(--home-keyboard-aspect-ratio);
+  grid-template-columns: repeat(var(--home-keyboard-grid-columns), minmax(0, 1fr));
   overflow: hidden;
-  border: var(--size-keyboard-border) solid var(--color-key-dark);
+  border: var(--size-hairline) solid var(--color-wood-deep);
   border-radius: var(--radius-small);
   background: var(--color-key-light);
   box-shadow: var(--shadow-keyboard);
+  touch-action: none;
 }
 
-.landing__key {
-  position: relative;
+.piano-tool__key {
+  grid-row: 1;
+  z-index: 0;
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 var(--space-1);
+  border: 0;
   border-right: var(--size-hairline) solid var(--color-wood-deep);
-  background: var(--color-key-light);
+  background: linear-gradient(var(--color-key-light), var(--color-key-light-hover));
+  color: var(--color-key-dark);
+  font-size: var(--font-size-small);
+  touch-action: none;
 }
 
-.landing__key:nth-child(7n + 1)::after,
-.landing__key:nth-child(7n + 3)::after,
-.landing__key:nth-child(7n + 5)::after,
-.landing__key:nth-child(7n + 6)::after {
-  position: absolute;
-  top: 0;
-  right: -40%;
+.piano-tool__key--black {
   z-index: 1;
-  width: 72%;
-  height: 62%;
+  height: var(--piano-black-key-height);
+  border: var(--size-hairline) solid var(--color-wood-deep);
+  border-top: 0;
   border-radius: 0 0 var(--radius-small) var(--radius-small);
-  background: var(--color-key-dark);
-  content: '';
+  background: linear-gradient(var(--color-key-dark-hover), var(--color-key-dark));
+  color: var(--color-key-light);
+  box-shadow: var(--shadow-piano-black-key);
+}
+
+.piano-tool__key:hover {
+  color: var(--color-key-dark);
+  background: var(--color-primary-hover);
+}
+
+.piano-tool__key--active,
+.piano-tool__key--active:hover {
+  color: var(--color-key-dark);
+  background: var(--color-primary);
+}
+
+.piano-tool__key--black .piano-tool__key-label {
+  visibility: hidden;
+}
+
+.piano-tool__key:focus-visible {
+  z-index: 2;
+  box-shadow: inset 0 0 0 var(--focus-width) var(--color-focus);
+}
+
+.piano-tool__error {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .piano-mark {

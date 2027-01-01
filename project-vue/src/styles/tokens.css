@@ -9,12 +9,16 @@
 
   --color-page: #f3ece0;
   --color-surface: var(--palette-paper);
+  --color-surface-hover: #efe5cf;
   --color-text: var(--palette-ink);
   --color-wood: var(--palette-wood);
   --color-wood-deep: var(--palette-wood-deep);
   --color-key-dark: var(--palette-ink);
+  --color-key-dark-hover: #4a3428;
   --color-key-light: var(--palette-paper);
+  --color-key-light-hover: #efe2c6;
   --color-primary: var(--palette-primary);
+  --color-primary-hover: #d9b93a;
   --color-secondary: var(--palette-secondary);
   --color-focus: var(--color-secondary);
   --color-border: color-mix(in srgb, var(--palette-ink) 24%, transparent);
@@ -38,6 +42,8 @@
   --intro-copy-width: 34rem;
   --home-panel-height: min(68svh, 48rem);
   --home-keyboard-width: 40rem;
+  --home-keyboard-aspect-ratio: 3 / 1;
+  --home-keyboard-grid-columns: 24;
   --size-language-menu-width: 11rem;
   --aspect-piano-mark: 30 / 19;
   --piano-black-key-overlap: 40%;
@@ -82,6 +88,7 @@
     0 1.75rem 3.5rem var(--color-shadow);
   --shadow-keyboard: 0 0.75rem 1rem var(--color-shadow);
   --shadow-piano: 0 0.75rem 0.75rem var(--color-shadow);
+  --shadow-piano-black-key: 0 var(--size-hairline) var(--space-1) var(--color-shadow);
 
   --focus-width: 0.125rem;
   --focus-offset: 0.125rem;
@@ -94,12 +101,16 @@
   color-scheme: dark;
   --color-page: #1b1512;
   --color-surface: #291e18;
+  --color-surface-hover: #3a3324;
   --color-text: #f5eee2;
   --color-wood: #69452f;
   --color-wood-deep: #2b1d16;
   --color-key-dark: #110f0d;
+  --color-key-dark-hover: #3a2d24;
   --color-key-light: #f5eee2;
+  --color-key-light-hover: #e6dcc4;
   --color-primary: #ebcf58;
+  --color-primary-hover: #f2da72;
   --color-secondary: #a4c56a;
   --color-focus: var(--color-primary);
   --color-border: color-mix(in srgb, var(--color-text) 24%, transparent);

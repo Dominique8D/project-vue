@@ -25,4 +25,10 @@ export default {
   home: {
     tagline: 'Let the music begin.',
   },
+  piano: {
+    title: 'Piano',
+    instruction: 'Tap or click a key to play.',
+    keyLabel: 'Piano key {note}',
+    unsupported: 'This browser does not support Web Audio.',
+  },
 } as const

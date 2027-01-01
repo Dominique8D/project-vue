@@ -10,21 +10,29 @@
   box-shadow: var(--shadow-control);
   transition:
     color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .theme-switcher:hover {
   color: var(--color-key-dark);
+  background: var(--color-primary-hover);
+}
+
+.theme-switcher:active {
   background: var(--color-primary);
 }
 
 [data-theme='dark'] .theme-switcher {
   border-color: var(--color-primary);
   color: var(--color-primary);
+  background: var(--color-key-dark);
 }
 
 [data-theme='dark'] .theme-switcher:hover {
   color: var(--color-key-dark);
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .theme-mode-icon {
@@ -54,10 +62,14 @@
   background: var(--color-key-light);
   box-shadow: var(--shadow-control);
   font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .language-switcher__trigger:hover {
-  background: var(--color-page);
+  background: var(--color-key-light-hover);
+  border-color: var(--color-wood);
 }
 
 .language-switcher__flag {
@@ -107,14 +119,24 @@
   color: var(--color-key-dark);
   background: transparent;
   text-align: start;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .language-switcher__option:hover,
 .language-switcher__option:focus-visible {
-  background: var(--color-page);
+  background: var(--color-key-light-hover);
+  color: var(--color-key-dark);
 }
 
 .language-switcher__option[aria-checked='true'] {
   background: var(--color-primary);
+  color: var(--color-key-dark);
   font-weight: 700;
+}
+
+.language-switcher__option[aria-checked='true']:hover,
+.language-switcher__option[aria-checked='true']:focus-visible {
+  background: var(--color-primary-hover);
 }
