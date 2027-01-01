@@ -3,27 +3,29 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import GospelParagraph from './GospelParagraph.vue'
 import GospelQuestionIcon from './icons/GospelQuestionIcon.vue'
-import { gospelContent } from '../data/gospelContent'
 
 type GospelStep = 'invitation' | 'message' | 'prayer' | 'completion'
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ 'update:open': [open: boolean] }>()
-const { t, locale } = useI18n()
+const { t, tm } = useI18n()
 
 const step = ref<GospelStep>('invitation')
 const bubbleVisible = ref(false)
-const content = computed(() => gospelContent[locale.value === 'nl' ? 'nl' : 'en'])
+const paragraphs = computed(() => tm('gospelContent.paragraphs') as readonly string[])
+const prayerParagraphs = computed(() => tm('gospelContent.prayer.paragraphs') as readonly string[])
 const title = computed(() => {
   switch (step.value) {
     case 'invitation':
       return t('gospelCTA.invitation.title')
     case 'message':
-      return content.value.title
+      return t('gospelContent.title')
     case 'prayer':
-      return content.value.prayer.title
+      return t('gospelContent.prayer.title')
     case 'completion':
       return t('gospelCTA.completion.title')
+    default:
+      return t('gospelCTA.invitation.title')
   }
 })
 
@@ -177,13 +179,16 @@ onBeforeUnmount(() => {
 
           <template v-else-if="step === 'message'">
             <GospelParagraph
-              v-for="(paragraph, index) in content.paragraphs"
+              v-for="(paragraph, index) in paragraphs"
               :key="`message-${index}`"
               :content="paragraph"
             />
             <p class="gospel-dialog__references">
               <strong
-                ><em>{{ t('gospelCTA.referencesLabel') }}: {{ content.references }}</em></strong
+                ><em
+                  >{{ t('gospelCTA.referencesLabel') }}:
+                  {{ t('gospelContent.references') }}</em
+                ></strong
               >
             </p>
             <p class="gospel-dialog__lead">{{ t('gospelCTA.message.prayerInvitation') }}</p>
@@ -207,7 +212,7 @@ onBeforeUnmount(() => {
 
           <template v-else-if="step === 'prayer'">
             <GospelParagraph
-              v-for="(paragraph, index) in content.prayer.paragraphs"
+              v-for="(paragraph, index) in prayerParagraphs"
               :key="`prayer-${index}`"
               :content="paragraph"
             />
