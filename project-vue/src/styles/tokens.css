@@ -6,8 +6,16 @@
   --palette-wood: #795037;
   --palette-primary: #e7c84f;
   --palette-secondary: #7d9d4e;
+  --palette-accent-warm: #8f3528;
+  --palette-accent-cool: #454c8f;
+  --palette-accent-fresh: #286247;
+  --palette-status-error: #922f2b;
+  --palette-status-warning: #705000;
+  --palette-status-success: #286247;
+  --palette-status-info: #28567e;
 
   --color-page: #f3ece0;
+  --color-blog-page: var(--color-page);
   --color-surface: var(--palette-paper);
   --color-surface-hover: #efe5cf;
   --color-text: var(--palette-ink);
@@ -20,6 +28,14 @@
   --color-primary: var(--palette-primary);
   --color-primary-hover: #d9b93a;
   --color-secondary: var(--palette-secondary);
+  --color-accent-warm: var(--palette-accent-warm);
+  --color-accent-cool: var(--palette-accent-cool);
+  --color-accent-fresh: var(--palette-accent-fresh);
+  --color-status-error: var(--palette-status-error);
+  --color-status-warning: var(--palette-status-warning);
+  --color-status-success: var(--palette-status-success);
+  --color-status-info: var(--palette-status-info);
+  --color-status-info-surface: color-mix(in srgb, var(--color-status-info) 12%, var(--color-surface));
   --color-focus: var(--color-secondary);
   --color-border: color-mix(in srgb, var(--palette-ink) 24%, transparent);
   --color-shadow: color-mix(in srgb, var(--palette-ink) 24%, transparent);
@@ -42,11 +58,11 @@
 
   --content-width: 76rem;
   --viewport-min-width: 20rem;
-  --intro-panel-width: 54rem;
-  --intro-panel-height: min(68svh, 42rem);
-  --intro-copy-width: 34rem;
   --home-panel-height: min(68svh, 48rem);
   --home-keyboard-width: 40rem;
+  --size-piano-setting-min-width: 14rem;
+  --blog-article-width: 68rem;
+  --blog-card-min-width: 18rem;
   --home-keyboard-aspect-ratio: 3 / 1;
   --home-keyboard-grid-columns: 24;
   --size-language-menu-width: 11rem;
@@ -57,9 +73,6 @@
   --gospel-dialog-padding: clamp(var(--space-3), 5vw, var(--space-5));
   --gospel-bubble-width: min(20rem, calc(100vw - var(--space-5)));
   --gospel-action-min-width: 10rem;
-  --aspect-piano-mark: 30 / 19;
-  --piano-black-key-overlap: 40%;
-  --piano-black-key-width: 72%;
   --piano-black-key-height: 62%;
 
   --size-hairline: 0.0625rem;
@@ -81,26 +94,28 @@
   --size-language-flag-height: 1.5rem;
   --size-piano-mark-padding: var(--space-1);
   --size-piano-mark-border: var(--size-frame-border);
-  --size-intro-piano: clamp(5rem, 15vw, 8rem);
   --size-home-piano: clamp(7rem, 20vw, 13rem);
+  --size-tone-track-height: 0.375rem;
+  --size-tone-thumb: 1.125rem;
+  --size-tone-indicator: 0.5rem;
+  --size-tone-indicator-glow: 0.75rem;
 
   --font-size-small: 0.875rem;
   --font-size-navigation: 0.9375rem;
   --font-size-base: 1rem;
   --font-size-large: 1.25rem;
   --font-size-brand: clamp(1.25rem, 3vw, 2rem);
-  --font-size-intro-title: clamp(2rem, 7vw, 4.5rem);
-  --font-size-intro-message: clamp(1rem, 2.5vw, 1.25rem);
+  --font-size-blog-title: clamp(2rem, 6vw, 4rem);
   --font-size-home-title: clamp(1.75rem, 5vw, 3.75rem);
   --letter-spacing-brand: -0.06em;
+  --letter-spacing-tone: 0.08em;
 
   --shadow-control: 0 0.25rem 0.75rem var(--color-shadow);
+  --shadow-tone-indicator: 0 0 var(--size-tone-indicator-glow) var(--color-secondary);
   --shadow-gospel-glow: 0 0 1rem 0.125rem color-mix(in srgb, var(--color-primary) 60%, transparent);
   --shadow-gospel-glow-strong: 0 0 1.5rem 0.25rem
     color-mix(in srgb, var(--color-secondary) 70%, transparent);
   --shadow-gospel-dialog: 0 1.5rem 4rem var(--color-shadow);
-  --shadow-intro-panel:
-    inset 0 0 0 var(--size-inset-border) var(--color-wood-deep), 0 1.5rem 3rem var(--color-shadow);
   --shadow-home-casing: inset 0 0 0 0.5rem var(--color-wood), 0 1.75rem 3.5rem var(--color-shadow);
   --shadow-keyboard: 0 0.75rem 1rem var(--color-shadow);
   --shadow-piano: 0 0.75rem 0.75rem var(--color-shadow);
@@ -114,11 +129,13 @@
   --duration-reduced: 0.01ms;
   --duration-gospel-pulse: 2.4s;
   --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
   --color-page: #1b1512;
+  --color-blog-page: #554332;
   --color-surface: #291e18;
   --color-surface-hover: #3a3324;
   --color-text: #f5eee2;
@@ -131,6 +148,13 @@
   --color-primary: #ebcf58;
   --color-primary-hover: #f2da72;
   --color-secondary: #a4c56a;
+  --color-accent-warm: #ff9f8c;
+  --color-accent-cool: #b6bdff;
+  --color-accent-fresh: #91dabb;
+  --color-status-error: #ff9f96;
+  --color-status-warning: #ffd273;
+  --color-status-success: #9ce0ad;
+  --color-status-info: #93c9ff;
   --color-focus: var(--color-primary);
   --color-border: color-mix(in srgb, var(--color-text) 24%, transparent);
   --color-shadow: color-mix(in srgb, var(--palette-ink) 54%, transparent);

@@ -4,20 +4,20 @@ import { createPinia } from 'pinia'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import { createI18n } from 'vue-i18n'
 import App from '../App.vue'
-import HomeView from '../views/HomeView.vue'
-import IntroMessageView from '../views/IntroMessageView.vue'
+import { APP_ROUTES } from '../router/routes'
 import en from '../i18n/locales/en'
 import nl from '../i18n/locales/nl'
 
 const TEST_COPY = {
-  suiteName: 'HumblePiano site shell',
   homeNav: 'Home',
-  introNav: 'Intro',
+  blogNav: 'Blog',
   brand: 'HumblePiano',
   homeTitleEn: 'Welcome to HumblePiano',
   homeSubtitleEn: 'Feel free to try out the piano and have fun.',
+  blogTitleEn: 'Blog',
+  blogEmptyStateEn: 'No posts yet. Check back soon.',
   homeTitleNl: 'Welkom bij HumblePiano',
-  homeSubtitleNl: 'Probeer de piano gerust uit en veel plezier.',
+  homeSubtitleNl: 'Probeer de piano gerust uit. Veel plezier.',
   dutchLanguageLabel: 'Taal: Nederlands',
   englishLanguage: 'English',
   dutchLanguage: 'Dutch',
@@ -25,13 +25,14 @@ const TEST_COPY = {
 } as const
 const TEST_SELECTOR = {
   navigationLinks: '.site-navigation a',
-  introLink: '.site-navigation a[href="/intro"]',
+  blogLink: '.site-navigation a[href="/blog"]',
   homeLink: '.site-navigation a[href="/"]',
   brand: '.site-brand',
   landing: '.landing',
   landingTitle: '.landing h1',
   landingSubtitle: '.landing__subtitle',
-  introTitle: '.intro-message h1',
+  blogTitle: '.blog-page h1',
+  blogEmptyState: '.blog-empty',
   navigation: '.site-navigation',
   languageTrigger: '.language-switcher__trigger',
   uncheckedLanguageItem: '[role="menuitemradio"][aria-checked="false"]',
@@ -46,7 +47,9 @@ const TEST_ATTRIBUTE = {
 } as const
 const TEST_VALUE = {
   homePath: '/',
-  introPath: '/intro',
+  combinedQueryPath: '/?lang=nl&mode=light',
+  trackedQueryPath: '/?ref=campaign',
+  blogPath: '/blog',
   localeEn: 'en',
   localeNl: 'nl',
   themeAttribute: 'data-theme',
@@ -60,6 +63,19 @@ const TEST_VALUE = {
   secondItemIndex: 1,
   true: true,
   false: false,
+  trackingValue: 'campaign',
+} as const
+const TEST_QUERY = {
+  trackedLanguageLight: {
+    ref: TEST_VALUE.trackingValue,
+    lang: TEST_VALUE.localeNl,
+    mode: TEST_VALUE.selectedThemeLight,
+  },
+  trackedLanguageDark: {
+    ref: TEST_VALUE.trackingValue,
+    lang: TEST_VALUE.localeNl,
+    mode: TEST_VALUE.selectedThemeDark,
+  },
 } as const
 const TEST_EVENT = {
   click: 'click',
@@ -67,13 +83,6 @@ const TEST_EVENT = {
   arrowDown: 'ArrowDown',
   escape: 'Escape',
 } as const
-const TEST_CASE = {
-  navigation: 'navigates between the home and intro pages',
-  locale: 'switches localized copy and keeps the document language in sync',
-  languageKeyboard: 'shows local flags and supports keyboard navigation in the language menu',
-  theme: 'starts with the system theme and remembers a manual selection',
-} as const
-
 function setSystemTheme(isDark: boolean) {
   vi.stubGlobal(
     'matchMedia',
@@ -81,15 +90,12 @@ function setSystemTheme(isDark: boolean) {
   )
 }
 
-async function mountApp() {
+async function mountApp(path: string = TEST_VALUE.homePath) {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: [
-      { path: TEST_VALUE.homePath, component: HomeView },
-      { path: TEST_VALUE.introPath, component: IntroMessageView },
-    ],
+    routes: APP_ROUTES,
   })
-  await router.push(TEST_VALUE.homePath)
+  await router.push(path)
   await router.isReady()
 
   const i18n = createI18n({
@@ -97,14 +103,17 @@ async function mountApp() {
     locale: TEST_VALUE.localeEn,
     messages: { en, nl },
   })
-  return mount(App, {
-    global: {
-      plugins: [createPinia(), router, i18n],
-    },
-  })
+  return {
+    wrapper: mount(App, {
+      global: {
+        plugins: [createPinia(), router, i18n],
+      },
+    }),
+    router,
+  }
 }
 
-describe(TEST_COPY.suiteName, () => {
+describe('HumblePiano site shell', () => {
   beforeEach(() => {
     window.localStorage.clear()
     document.documentElement.removeAttribute(TEST_VALUE.themeAttribute)
@@ -116,21 +125,22 @@ describe(TEST_COPY.suiteName, () => {
     vi.unstubAllGlobals()
   })
 
-  it(TEST_CASE.navigation, async () => {
-    const wrapper = await mountApp()
+  it('navigates between the home and blog pages', async () => {
+    const { wrapper } = await mountApp()
 
     expect(wrapper.findAll(TEST_SELECTOR.navigationLinks).map((link) => link.text())).toEqual([
       TEST_COPY.homeNav,
-      TEST_COPY.introNav,
+      TEST_COPY.blogNav,
     ])
     expect(wrapper.find(TEST_SELECTOR.brand).text()).toBe(TEST_COPY.brand)
     expect(document.title).toBe(TEST_COPY.brand)
     expect(wrapper.find(TEST_SELECTOR.landingTitle).text()).toBe(TEST_COPY.homeTitleEn)
     expect(wrapper.find(TEST_SELECTOR.landingSubtitle).text()).toBe(TEST_COPY.homeSubtitleEn)
 
-    await wrapper.find(TEST_SELECTOR.introLink).trigger(TEST_EVENT.click)
+    await wrapper.find(TEST_SELECTOR.blogLink).trigger(TEST_EVENT.click)
     await flushPromises()
-    expect(wrapper.find(TEST_SELECTOR.introTitle).text()).toBe(TEST_COPY.homeTitleEn)
+    expect(wrapper.find(TEST_SELECTOR.blogTitle).text()).toBe(TEST_COPY.blogTitleEn)
+    expect(wrapper.find(TEST_SELECTOR.blogEmptyState).text()).toBe(TEST_COPY.blogEmptyStateEn)
 
     await wrapper.find(TEST_SELECTOR.homeLink).trigger(TEST_EVENT.click)
     await flushPromises()
@@ -138,15 +148,15 @@ describe(TEST_COPY.suiteName, () => {
     wrapper.unmount()
   })
 
-  it(TEST_CASE.locale, async () => {
-    const wrapper = await mountApp()
+  it('switches localized copy and keeps the document language in sync', async () => {
+    const { wrapper } = await mountApp()
 
     await wrapper.find(TEST_SELECTOR.languageTrigger).trigger(TEST_EVENT.click)
     await wrapper.find(TEST_SELECTOR.uncheckedLanguageItem).trigger(TEST_EVENT.click)
 
     expect(wrapper.find(TEST_SELECTOR.landingTitle).text()).toBe(TEST_COPY.homeTitleNl)
     expect(wrapper.find(TEST_SELECTOR.landingSubtitle).text()).toBe(TEST_COPY.homeSubtitleNl)
-    expect(wrapper.find(TEST_SELECTOR.navigation).text()).toContain(TEST_COPY.introNav)
+    expect(wrapper.find(TEST_SELECTOR.navigation).text()).toContain(TEST_COPY.blogNav)
     expect(document.documentElement.lang).toBe(TEST_VALUE.localeNl)
     expect(wrapper.find(TEST_SELECTOR.languageTrigger).attributes(TEST_ATTRIBUTE.ariaLabel)).toBe(
       TEST_COPY.dutchLanguageLabel,
@@ -157,8 +167,34 @@ describe(TEST_COPY.suiteName, () => {
     wrapper.unmount()
   })
 
-  it(TEST_CASE.languageKeyboard, async () => {
-    const wrapper = await mountApp()
+  it('supports locale and theme URL parameters', async () => {
+    const { wrapper } = await mountApp(TEST_VALUE.combinedQueryPath)
+
+    expect(wrapper.find(TEST_SELECTOR.landingTitle).text()).toBe(TEST_COPY.homeTitleNl)
+    expect(document.documentElement.lang).toBe(TEST_VALUE.localeNl)
+    expect(document.documentElement.dataset.theme).toBe(TEST_VALUE.selectedThemeLight)
+    expect(window.localStorage.getItem(TEST_VALUE.themeStorageKey)).toBeNull()
+    wrapper.unmount()
+  })
+
+  it('updates the URL when the visitor changes language or theme', async () => {
+    const { wrapper, router } = await mountApp(TEST_VALUE.trackedQueryPath)
+
+    await wrapper.find(TEST_SELECTOR.languageTrigger).trigger(TEST_EVENT.click)
+    await wrapper.find(TEST_SELECTOR.uncheckedLanguageItem).trigger(TEST_EVENT.click)
+    await flushPromises()
+
+    expect(router.currentRoute.value.query).toEqual(TEST_QUERY.trackedLanguageLight)
+
+    await wrapper.find(TEST_SELECTOR.themeSwitcher).trigger(TEST_EVENT.click)
+    await flushPromises()
+
+    expect(router.currentRoute.value.query).toEqual(TEST_QUERY.trackedLanguageDark)
+    wrapper.unmount()
+  })
+
+  it('shows local flags and supports keyboard navigation in the language menu', async () => {
+    const { wrapper } = await mountApp()
     document.body.appendChild(wrapper.element)
     const trigger = wrapper.find(TEST_SELECTOR.languageTrigger)
 
@@ -190,9 +226,9 @@ describe(TEST_COPY.suiteName, () => {
     wrapper.element.remove()
   })
 
-  it(TEST_CASE.theme, async () => {
+  it('starts with the system theme and remembers a manual selection', async () => {
     setSystemTheme(TEST_VALUE.true)
-    const wrapper = await mountApp()
+    const { wrapper } = await mountApp()
 
     expect(document.documentElement.dataset.theme).toBe(TEST_VALUE.selectedThemeDark)
     expect(wrapper.find(TEST_SELECTOR.themeSwitcher).attributes(TEST_ATTRIBUTE.ariaLabel)).toBe(
@@ -207,7 +243,7 @@ describe(TEST_COPY.suiteName, () => {
     )
     wrapper.unmount()
 
-    const refreshedPage = await mountApp()
+    const { wrapper: refreshedPage } = await mountApp()
     expect(document.documentElement.dataset.theme).toBe(TEST_VALUE.selectedThemeLight)
     refreshedPage.unmount()
   })

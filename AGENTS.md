@@ -26,8 +26,7 @@
   in `src/styles/tokens.css`.
 - Support both light and dark modes, preserve responsive layouts, visible
   keyboard focus, readable contrast, and reduced-motion preferences.
-- Keep the intro message as its own `/intro` route alongside the home route.
-  Theme selection follows the system initially and persists a visitor's manual
+- Theme selection follows the system initially and persists a visitor's manual
   choice.
 - Use original inline SVGs or CSS for simple graphics. Do not add icon or
   illustration packages.

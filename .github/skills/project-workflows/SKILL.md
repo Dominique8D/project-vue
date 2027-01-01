@@ -9,7 +9,7 @@ description: Use when changing this Vue project's UI, localization, routing, sta
 2. Follow Vue 3 Composition API patterns and keep styles outside views and components in `project-vue/src/styles/`.
 3. Keep color values and all concrete CSS lengths in `src/styles/tokens.css`; use semantic custom properties elsewhere. Use semantic palette names such as `ink`, `paper`, `wood`, `primary`, and `secondary` rather than naming tokens by hue. Do not write raw `rem` or pixel values in feature styles, including for spacing, typography, borders, radii, shadows, or responsive sizes.
 4. Preserve semantic HTML, keyboard access, visible focus, contrast, responsive layouts, and reduced-motion behavior.
-5. Support light and dark themes. Theme selection follows the system initially and stores a manual choice; keep the intro message as its own `/intro` route.
+5. Support light and dark themes. Theme selection follows the system initially and stores a manual choice.
 6. Use original SVG or CSS graphics; do not add dependencies for icons or simple presentation.
 7. Add focused Vitest and Vue Test Utils coverage for behavior changes.
 8. Define test inputs and expected values as named `const`s at the top of each test file, including text, selectors, fixtures, and numbers. This includes error and console-log text; use the constants in test cases instead of repeating inline literals.

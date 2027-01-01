@@ -20,5 +20,20 @@ export const PIANO_SYNTH_CONFIG = {
     decaySeconds: 1.6,
     q: 0.7,
   },
+  tone: {
+    minimum: 0,
+    default: 50,
+    maximum: 100,
+    warmFrequencyMultiplier: 0.5,
+    brightFrequencyMultiplier: 2,
+    transitionTimeConstantSeconds: 0.03,
+  },
+  volume: {
+    minimum: 0,
+    default: 50,
+    maximum: 100,
+    maximumGainMultiplier: 1.5,
+    transitionTimeConstantSeconds: 0.03,
+  },
   harmonicAmplitudes: [0, 0.9, 0.52, 0.31, 0.2, 0.13, 0.08, 0.05, 0.03, 0.018],
 } as const

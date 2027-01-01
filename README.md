@@ -1,7 +1,7 @@
 # HumblePiano
 
 HumblePiano is a small Vue 3 and TypeScript website built with Vite. It has a
-piano-inspired home page and a separate intro-message page, with light and dark
+piano-and-synth-inspired home page and a bilingual blog, with light and dark
 themes.
 
 The application lives in [`project-vue/`](./project-vue/). Root npm scripts
@@ -13,15 +13,24 @@ until a visitor selects a mode; that choice is saved in the browser.
 
 ## Architecture and conventions
 
-- The home page is `/`; the intro message is a separate `/intro` page.
+- The home page is `/`; the blog index is `/blog`, with articles at `/blog/:slug`.
+- Blog posts are local, static content with English and Dutch copy. The blog
+  has no post assets or CMS; see the [blog technical notes](./docs/blog-posts.md)
+  for its content model and authoring workflow.
+- No sample articles are published; the blog index shows a localized empty
+  state until reviewed posts are added.
 - Visible copy, accessible labels, the brand name, and the document title come
   from the English and Dutch Vue I18n files.
 - Color values and every concrete CSS size live in `project-vue/src/styles/tokens.css`.
   Semantic palette tokens include `ink`, `paper`, `wood`, `primary`, and `secondary`; feature styles contain no raw `rem` or pixel values.
-- Backgrounds use solid theme surfaces; piano-key navigation and original SVG
-  graphics provide the visual identity without added packages.
+- The visual identity pairs piano keys and warm wood with an original
+  1980s/1990s synthesizer direction: dark control panels, squared sliders,
+  green indicators, and amber readouts. Shared semantic tokens keep the
+  surfaces and accents consistent across light and dark themes.
 - The theme follows the system setting until a visitor chooses a mode, then
   saves that choice in the browser.
+- Optional URL parameters override the initial locale and theme. For example,
+  `/?lang=nl&mode=light` starts the Dutch interface in light mode.
 - This is the single project README. Root npm scripts forward to the app, and
   app dependencies stay under `project-vue/node_modules`.
 
@@ -33,15 +42,19 @@ keyboard activation (Tab, Enter, and Space). The interface and accessible key
 labels are available in English and Dutch.
 
 Notes are synthesized with the browser's Web Audio API. The tool builds a
-harmonic waveform and shapes it with a filter and gain envelope; it does not
-download piano samples or add an audio dependency. The audio context is created
-after the visitor interacts with a key, reused while the tool is mounted, and
-closed when it is removed.
+harmonic waveform and shapes it with a filter, gain envelope, and adjustable
+output level; it does not download piano samples or add an audio dependency.
+Warm–Bright tone and Quiet–Loud volume sliders update both sounding and future
+notes. Their midpoint preserves the original sound and level. The audio context
+is created after the visitor interacts with a key, reused while the tool is
+mounted, and closed when it is removed.
 
 The virtual keyboard does not currently connect to a physical MIDI controller
 or import/export MIDI files. When audio is unsupported or fails to start, the
-tool renders an alert with the browser error and logs the error to the console.
-A dedicated way to preview that error state is tracked in [TODO.md](./TODO.md).
+tool renders a localized alert and logs the underlying exception to the
+console. During development, add `?previewPianoAudioError=true` to the URL to
+preview the visible audio-error component; the preview is excluded from
+production builds.
 
 The note data and key positions are generated in
 [pianoNotes.ts](./project-vue/src/data/pianoNotes.ts). Audio settings and the
@@ -84,8 +97,9 @@ privacy, usage, and pricing terms; do not put credentials in the repository.
 
 OpenCode uses the repository's [AGENTS.md](./AGENTS.md) instructions and its
 project workflow skill. This repository also provides implementation-mode
-guidance and a translation skill for OpenCode and GitHub Copilot in `.opencode/`
-and `.github/`.
+guidance, a translation skill, and a blog-writing skill for OpenCode and GitHub
+Copilot in `.opencode/` and `.github/`. Use `/write-blog-post` to start the
+blog-writing workflow; it asks for full copy or general direction before drafting.
 
 Because this repository teaches Vue, **Guide me** is the suggested default
 implementation mode. **Handle it** implements directly, while **Collaborate**

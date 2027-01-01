@@ -7,7 +7,7 @@ export default {
     },
     nav: {
       home: 'Home',
-      intro: 'Intro',
+      blog: 'Blog',
       label: 'Hoofdnavigatie',
     },
     languageLabel: 'Taal',
@@ -18,18 +18,39 @@ export default {
       light: 'Schakel over naar lichte modus',
     },
   },
-  intro: {
-    title: 'Welkom bij HumblePiano',
-    message: 'Een plek voor muziek.',
-  },
   home: {
     title: 'Welkom bij HumblePiano',
-    subtitle: 'Probeer de piano gerust uit en veel plezier.',
+    subtitle: 'Probeer de piano gerust uit. Veel plezier.',
+  },
+  blog: {
+    title: 'Blog',
+    emptyState: 'Er zijn nog geen artikelen. Kom binnenkort terug.',
+    readArticle: 'Lees artikel',
+    backToBlog: 'Terug naar de blog',
+    articleNotFound: 'Artikel niet gevonden',
+    articleNotFoundDescription: 'Dit artikel bestaat niet of is mogelijk verplaatst.',
+  },
+  error: {
+    title: 'Oeps',
+    description: 'Deze pagina is niet beschikbaar.',
+    homeLink: 'Terug naar home',
   },
   piano: {
     title: 'Klik op de pianotoetsen om te beginnen met spelen',
     keyLabel: 'Pianotoets {note}',
     unsupported: 'Web Audio wordt niet ondersteund door deze browser.',
+    audioError: 'Audio kon niet worden gestart. Controleer de audio-instellingen van je browser en probeer het opnieuw.',
+    previewError: 'Audiovoorbeeld: Web Audio kon niet worden gestart.',
+    tone: {
+      label: 'Klankkleur',
+      warm: 'Warm',
+      bright: 'Helder',
+    },
+    volume: {
+      label: 'Geluidssterkte',
+      quiet: 'Zacht',
+      loud: 'Hard',
+    },
   },
   gospelCTA: {
     bubble: 'Wil je weten wat écht belangrijk is?',

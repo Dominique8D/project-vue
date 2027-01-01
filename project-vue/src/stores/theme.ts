@@ -30,11 +30,17 @@ export const useThemeStore = defineStore('theme', () => {
     { immediate: true },
   )
 
-  function toggle() {
-    const nextMode = mode.value === 'dark' ? 'light' : 'dark'
-    window.localStorage.setItem(storageKey, nextMode)
+  function setMode(nextMode: ThemeMode, persist = true) {
+    if (persist) {
+      window.localStorage.setItem(storageKey, nextMode)
+    }
     mode.value = nextMode
   }
 
-  return { mode, toggle }
+  function toggle() {
+    const nextMode = mode.value === 'dark' ? 'light' : 'dark'
+    setMode(nextMode)
+  }
+
+  return { mode, setMode, toggle }
 })

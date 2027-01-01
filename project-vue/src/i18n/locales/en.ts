@@ -7,7 +7,7 @@ export default {
     },
     nav: {
       home: 'Home',
-      intro: 'Intro',
+      blog: 'Blog',
       label: 'Main navigation',
     },
     languageLabel: 'Language',
@@ -18,17 +18,38 @@ export default {
       light: 'Switch to light mode',
     },
   },
-  intro: {
-    title: 'Welcome to HumblePiano',
-    message: 'A little space for music.',
-  },
   home: {
     title: 'Welcome to HumblePiano',
     subtitle: 'Feel free to try out the piano and have fun.',
   },
+  blog: {
+    title: 'Blog',
+    emptyState: 'No posts yet. Check back soon.',
+    readArticle: 'Read article',
+    backToBlog: 'Back to blog',
+    articleNotFound: 'Article not found',
+    articleNotFoundDescription: "This article doesn't exist or may have moved.",
+  },
+  error: {
+    title: 'Oops',
+    description: 'This page is unavailable.',
+    homeLink: 'Back to home',
+  },
   piano: {
     keyLabel: 'Piano key {note}',
     unsupported: 'This browser does not support Web Audio.',
+    audioError: 'Audio could not be started. Check your browser’s audio settings and try again.',
+    previewError: 'Audio preview: Web Audio could not start.',
+    tone: {
+      label: 'Tone',
+      warm: 'Warm',
+      bright: 'Bright',
+    },
+    volume: {
+      label: 'Volume',
+      quiet: 'Quiet',
+      loud: 'Loud',
+    },
   },
   gospelCTA: {
     bubble: "Do you want to know what's really important?",

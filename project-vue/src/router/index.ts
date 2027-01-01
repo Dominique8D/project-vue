@@ -1,21 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import IntroMessageView from '../views/IntroMessageView.vue'
+import { APP_ROUTES } from './routes'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: HomeView,
-    },
-    {
-      path: '/intro',
-      name: 'intro',
-      component: IntroMessageView,
-    },
-  ],
+  routes: APP_ROUTES,
 })
 
 export default router

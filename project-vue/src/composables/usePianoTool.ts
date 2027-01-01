@@ -1,10 +1,16 @@
 import { onBeforeUnmount, ref } from 'vue'
 import { createPianoSynth } from '../audio/pianoSynth'
+import { PIANO_SYNTH_CONFIG } from '../audio/pianoSynthConfig'
 
 const KEYBOARD_NOTE_DURATION_MS = 250
 
-export function usePianoTool(getUnsupportedMessage: () => string) {
+export function usePianoTool(
+  getUnsupportedMessage: () => string,
+  getAudioErrorMessage: () => string,
+) {
   const activeNotes = ref(new Set<number>())
+  const tone = ref<number>(PIANO_SYNTH_CONFIG.tone.default)
+  const volume = ref<number>(PIANO_SYNTH_CONFIG.volume.default)
   const audioError = ref('')
   const releaseTimers = new Map<number, number>()
   const synth = createPianoSynth({
@@ -12,8 +18,8 @@ export function usePianoTool(getUnsupportedMessage: () => string) {
       audioError.value = getUnsupportedMessage()
     },
     onError: (error) => {
-      audioError.value = error instanceof Error ? error.message : String(error)
-      console.error('Piano audio failed to start:', error)
+      audioError.value = getAudioErrorMessage()
+      console.error(error)
     },
   })
 
@@ -47,6 +53,22 @@ export function usePianoTool(getUnsupportedMessage: () => string) {
     setNoteActive(note, false)
   }
 
+  function setTone(value: number) {
+    tone.value = Math.min(
+      PIANO_SYNTH_CONFIG.tone.maximum,
+      Math.max(PIANO_SYNTH_CONFIG.tone.minimum, value),
+    )
+    synth.setTone(tone.value)
+  }
+
+  function setVolume(value: number) {
+    volume.value = Math.min(
+      PIANO_SYNTH_CONFIG.volume.maximum,
+      Math.max(PIANO_SYNTH_CONFIG.volume.minimum, value),
+    )
+    synth.setVolume(volume.value)
+  }
+
   async function playButtonNote(note: number) {
     if (!(await pressNote(note))) return
 
@@ -63,5 +85,15 @@ export function usePianoTool(getUnsupportedMessage: () => string) {
     synth.dispose()
   })
 
-  return { activeNotes, audioError, pressNote, releaseNote, playButtonNote }
+  return {
+    activeNotes,
+    audioError,
+    tone,
+    setTone,
+    volume,
+    setVolume,
+    pressNote,
+    releaseNote,
+    playButtonNote,
+  }
 }
